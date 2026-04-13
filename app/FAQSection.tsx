@@ -1,35 +1,32 @@
 "use client";
 import { useState } from "react";
+import type { ReactNode } from "react";
 
-const faqs = [
+const faqs: { q: string; a: ReactNode }[] = [
   {
-    q: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    q: "What if I'm a total beginner?",
+    a: "If you're a total beginner, that's completely fine! Our guide will walk you through, step-by-step, how to make your own unique Clipper without any prior knowledge on electronics :)\n\nWe provide everything in the guide, from the libraries for PCB design, and tutorials on how to plug your Clipper into your computer to get started with Reaper.",
   },
   {
-    q: "Ut enim ad minim veniam, quis nostrud exercitation ullamco?",
-    a: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
+    q: "Can I use Clipper with Ableton, FL Studio, or other DAWs beside Reaper...?",
+    a: "YES!!! Reaper is just free is all, so we teach you how to use it in our guide. However, your MIDI input from Clipper will work great with any DAW (Digital Audio Workstation) that accepts it.",
   },
   {
-    q: "Duis aute irure dolor in reprehenderit in voluptate velit?",
-    a: "Sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  },
-  {
-    q: "Excepteur sint occaecat cupidatat non proident deserunt?",
-    a: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
-  },
-  {
-    q: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem?",
-    a: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est.",
-  },
-  {
-    q: "Quis autem vel eum iure reprehenderit qui voluptate velit?",
-    a: "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate.",
+    q: `What counts as "meaningfully unique"?`,
+    a: <>{"Everything from the layout of your PCB to how your case is shaped. Does your design look like a Goose? A drum? A smug face? Whatever works as long as you have clearly made deliberate design decisions in the eyes of your reviewer.\n\nWe have a "}<span style={{ textDecoration: "underline" }}>Clipper design guide</span>{" online if you'd like to take a look!"}</>,
   },
 ];
 
 export default function FAQSection({ bg }: { bg: string }) {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<Set<number>>(new Set());
+
+  function toggle(i: number) {
+    setOpen((prev) => {
+      const next = new Set(prev);
+      next.has(i) ? next.delete(i) : next.add(i);
+      return next;
+    });
+  }
 
   return (
     <section
@@ -64,7 +61,7 @@ export default function FAQSection({ bg }: { bg: string }) {
         {faqs.map(({ q, a }, i) => (
           <div key={i} style={{ borderBottom: "2px solid #1a1a1a" }}>
             <button
-              onClick={() => setOpen(open === i ? null : i)}
+              onClick={() => toggle(i)}
               style={{
                 width: "100%",
                 background: "none",
@@ -74,9 +71,8 @@ export default function FAQSection({ bg }: { bg: string }) {
                 justifyContent: "space-between",
                 alignItems: "center",
                 padding: "0.75rem 0",
-                fontFamily: '"Decima Mono Pro", monospace',
-                fontSize: "0.8rem",
-                letterSpacing: "0.08em",
+                fontFamily: "var(--font-roboto), sans-serif",
+                fontSize: "0.9rem",
                 fontWeight: 700,
                 color: "#1a1a1a",
                 textAlign: "left",
@@ -88,7 +84,7 @@ export default function FAQSection({ bg }: { bg: string }) {
                 style={{
                   fontSize: "1.25rem",
                   transition: "transform 0.2s",
-                  transform: open === i ? "rotate(180deg)" : "rotate(0deg)",
+                  transform: open.has(i) ? "rotate(180deg)" : "rotate(0deg)",
                   flexShrink: 0,
                 }}
               >
@@ -96,14 +92,15 @@ export default function FAQSection({ bg }: { bg: string }) {
               </span>
             </button>
 
-            {open === i && (
+            {open.has(i) && (
               <div
                 style={{
                   fontFamily: "var(--font-roboto), sans-serif",
                   fontSize: "0.85rem",
                   color: "#1a1a1a",
                   paddingBottom: "0.75rem",
-                  lineHeight: 1.6,
+                  lineHeight: 1.7,
+                  whiteSpace: "pre-line",
                 }}
               >
                 {a}
