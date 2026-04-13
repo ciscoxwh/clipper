@@ -2,8 +2,12 @@ import Image from "next/image";
 import TrimPush from "./TrimPush";
 import ScrollButton from "./ScrollButton";
 import Marquee from "./Marquee";
+import ActionButtons from "./ActionButtons";
+import OrbitSection from "./OrbitSection";
+import GallerySection from "./GallerySection";
+import FAQSection from "./FAQSection";
 
-const sections = [{ bg: "#f2ecce" }, { bg: "#d6c89a" }, { bg: "#b8a366" }];
+const sections = [{ bg: "#f2ecce" }, { bg: "#d6c89a" }, { bg: "#f2ecce" }, { bg: "#d6c89a" }, { bg: "#f2ecce" }];
 
 function SectionGradient({ to }: { from: string; to: string }) {
   return (
@@ -91,7 +95,7 @@ export default function Home() {
             opacity: 0.6,
           }}
         >
-          design a PCB, design a case, and code firmware!
+          design a PCB, design a case, code firmware, get a Clipper
         </div>
         <div style={{ position: "relative", marginTop: "10vh" }}>
           <TrimPush />
@@ -133,35 +137,46 @@ export default function Home() {
         <Marquee />
         <div
           style={{
-            fontFamily: '"Decima Mono Pro", monospace',
-            fontSize: "1.2rem",
-            letterSpacing: "0.1em",
+            fontFamily: "var(--font-roboto), sans-serif",
+            fontSize: "1rem",
             color: "#1a1a1a",
+            maxWidth: "600px",
+            width: "100%",
+            margin: "0 auto",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+            textAlign: "center",
           }}
         >
-          this is my favorite song right now!! I HOPE YOU LIKE IT!!!
+          <div style={{ fontWeight: 700, fontSize: "1.1rem" }}>
+            how it works:
+          </div>
+          <div>
+            Clipper is a YSWS (You Ship, We Ship) where you can design your very
+            own MIDI-powered music controller, and we&apos;ll ship it to you! With a
+            MIDI controller, you can communicate with musical instruments,
+            computers, and other software.
+          </div>
+          <div>
+            Additionally offered is a free online software where you can upload
+            your own sounds freely, or choose between 50+ triggerable sounds and
+            loops so you can get jamming right away!
+          </div>
         </div>
-        <iframe
-          width="720"
-          height="405"
-          src="https://www.youtube.com/embed/dwJ264C6X38"
-          title="see how a clipper works!"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          style={{ border: "none" }}
-        />
+        <ActionButtons />
         <Marquee />
         <SectionGradient from={sections[1].bg} to={sections[2].bg} />
       </section>
 
       {/* Page 3 */}
-      <section
-        style={{
-          backgroundColor: sections[2].bg, //help bruh
-          height: "100vh",
-          scrollSnapAlign: "start",
-        }}
-      />
+      <OrbitSection bg={sections[2].bg} nextBg={sections[3].bg} />
+
+      {/* Page 4: gallery */}
+      <GallerySection bg={sections[3].bg} nextBg={sections[4].bg} />
+
+      {/* Page 5: FAQ */}
+      <FAQSection bg={sections[4].bg} />
     </div>
   );
 }

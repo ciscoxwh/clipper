@@ -16,7 +16,7 @@ export default function ScrollButton() {
         whiteSpace: "nowrap",
       }}
     >
-      make your own Clipper
+      get your own Clipper
     </button>
   );
 }
