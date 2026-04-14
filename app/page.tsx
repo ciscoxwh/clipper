@@ -7,7 +7,13 @@ import OrbitSection from "./OrbitSection";
 import GallerySection from "./GallerySection";
 import FAQSection from "./FAQSection";
 
-const sections = [{ bg: "#f2ecce" }, { bg: "#d6c89a" }, { bg: "#f2ecce" }, { bg: "#d6c89a" }, { bg: "#f2ecce" }];
+const sections = [
+  { bg: "#f2ecce" },
+  { bg: "#d6c89a" },
+  { bg: "#f2ecce" },
+  { bg: "#d6c89a" },
+  { bg: "#f2ecce" },
+];
 
 function SectionGradient({ to }: { from: string; to: string }) {
   return (
@@ -154,9 +160,9 @@ export default function Home() {
           </div>
           <div>
             Clipper is a YSWS (You Ship, We Ship) where you can design your very
-            own MIDI-powered music controller, and we&apos;ll ship it to you! With a
-            MIDI controller, you can communicate with musical instruments,
-            computers, and other software.
+            own MIDI-powered music controller, and we&apos;ll ship it to you!
+            With a MIDI controller, you can communicate with musical
+            instruments, computers, and other software.
           </div>
           <div>
             Additionally offered is a free online software where you can upload
